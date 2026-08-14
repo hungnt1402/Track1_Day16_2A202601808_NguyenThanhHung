@@ -4,7 +4,7 @@
 
 **Thành viên:**
 1. Nguyễn Thanh Hùng — 2A202601808
-2. Đỗ Quý Đức
+2. Đỗ Quý Đức — 2A202601628
 
 **Vì sao chọn sản phẩm này:** Notion là ca hiếm đi trọn vòng đời từ SaaS truyền thống (2016) thành sản phẩm AI-native (2026), qua **hai lần pivot lớn** — nên đọc được *sự dịch chuyển* của JTBD chứ không chỉ đọc một sản phẩm đứng yên. Nguồn công khai cực dày: changelog gốc đánh số version liên tục, blog first-party kể quyết định nội bộ, 25 lần launch trên Product Hunt.
 

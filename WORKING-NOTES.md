@@ -4,7 +4,7 @@
 
 **Nhóm phân loại:** Nhóm 1 — Truyền thống hóa AI (SaaS truyền thống 2016 → AI-native 2025)
 
-**Người thực hiện:** Nguyễn Thanh Hùng — 2A202601808, Đỗ Quý Đức
+**Người thực hiện:** Nguyễn Thanh Hùng — 2A202601808 & Đỗ Quý Đức — 2A202601628
 
 ---
 
