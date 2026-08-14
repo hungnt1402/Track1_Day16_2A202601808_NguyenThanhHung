@@ -1,0 +1,488 @@
+%!TEX program = xelatex
+% =====================================================================
+%  Memo Teardown — NOTION  |  Slide bảo vệ
+%  Biên dịch:  tectonic slides.tex     (hoặc: xelatex slides.tex)
+% =====================================================================
+\documentclass[aspectratio=169,11pt]{beamer}
+
+% ---------- Font & tiếng Việt (XeLaTeX) ----------
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[
+  BoldFont       = lmroman10-bold.otf,
+  ItalicFont     = lmroman10-italic.otf,
+  BoldItalicFont = lmroman10-bolditalic.otf]
+\setsansfont{lmsans10-regular.otf}[
+  BoldFont   = lmsans10-bold.otf,
+  ItalicFont = lmsans10-oblique.otf]
+\setmonofont{lmmono10-regular.otf}
+
+% ---------- Giao diện ----------
+\usetheme{Madrid}
+\usecolortheme{whale}
+\useinnertheme{rectangles}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{caption}[numbered]
+\setbeamercolor{block title}{bg=structure!18,fg=black}
+\setbeamercolor{block body}{bg=structure!7,fg=black}
+\setbeamerfont{block title}{size=\normalsize}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+
+\usepackage{booktabs}
+\usepackage{array}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\usepackage{xcolor}
+\definecolor{acc}{RGB}{0,90,140}
+\definecolor{warn}{RGB}{170,60,20}
+\definecolor{good}{RGB}{25,110,60}
+\newcommand{\hi}[1]{\textbf{\textcolor{acc}{#1}}}
+\newcommand{\rd}[1]{\textbf{\textcolor{warn}{#1}}}
+\newcommand{\gd}[1]{\textbf{\textcolor{good}{#1}}}
+
+% ---------- Thông tin ----------
+\title[Teardown: Notion]{Memo Teardown — \textbf{NOTION}}
+\subtitle{Đọc sản phẩm như một chuỗi quyết định}
+\author[Hùng · Đức]{%
+  Nguyễn Thanh Hùng {\small (2A202601808)} \quad\textbullet\quad
+  Đỗ Quý Đức}
+\institute[]{K4 — Track 1 — Day 16}
+\date{\today}
+
+\begin{document}
+
+% =====================================================================
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+% =====================================================================
+\begin{frame}{Nội dung trình bày}
+  \large
+  \begin{enumerate}
+    \item Vì sao chọn Notion
+    \item \textbf{§1} — Timeline 8 cột mốc \& nguyên lý
+    \item \textbf{§2} — Tệp user \& JTBD
+    \item \textbf{§3} — Ba dự đoán 6–12 tháng
+    \item \textbf{§4} — AI log
+  \end{enumerate}
+\end{frame}
+
+% =====================================================================
+\section{Vì sao chọn Notion}
+\begin{frame}{Vì sao chọn Notion}
+  \begin{block}{Một câu}
+    Notion là ca hiếm đi trọn vòng đời \hi{từ SaaS truyền thống (2016) thành AI-native (2026)}.
+  \end{block}
+  \vspace{0.4em}
+  \begin{itemize}
+    \item Qua \hi{hai lần pivot lớn} — nên đọc được \textit{sự dịch chuyển} của JTBD, không chỉ đọc một sản phẩm đứng yên.
+    \item Nguồn công khai rất dày: changelog gốc đánh số version liên tục, blog first-party kể quyết định nội bộ, 25 lần launch Product Hunt.
+    \item Đã đào \hi{48 mốc ứng viên} từ \hi{10 nguồn} tự mở kiểm chứng (7 nguồn primary).
+  \end{itemize}
+  \vspace{0.3em}
+  \begin{alertblock}{So với Cursor / Perplexity}
+    Cả hai cũng đủ nguồn, nhưng \textit{sinh ra đã AI-native} nên thiếu chất liệu để phân tích sự dịch chuyển.
+  \end{alertblock}
+\end{frame}
+
+% =====================================================================
+\section{§1 Timeline}
+\begin{frame}{§1 — Timeline: giai đoạn nền móng}
+  \small
+  \begin{table}
+  \begin{tabular}{@{}L{2.0cm}L{3.7cm}L{6.6cm}@{}}
+    \toprule
+    \textbf{Thời điểm} & \textbf{Cập nhật} & \textbf{Nguyên lý} \\
+    \midrule
+    \hi{08/2016} & Notion 1.0 — đơn vị là \textbf{block}, không phải file
+      & \textbf{Moat} — dựng lớp dữ liệu \textit{có cấu trúc} trước khi biết cần nó làm gì. Đối thủ lưu file; Notion lưu \textbf{schema}. \\
+    \addlinespace
+    \hi{05/2020} & Bỏ trần 1.000 block — free thành unlimited
+      & \textbf{Vòng lặp học + B2C2B} — đổi doanh thu cá nhân lấy \textbf{khối lượng dữ liệu thật}. Không có mốc này, 2022 AI không có gì để đọc. \\
+    \bottomrule
+  \end{tabular}
+  \end{table}
+  \vspace{0.2em}
+  \begin{block}{Điểm cần nhớ}
+    Hai mốc \textit{trước kỷ nguyên AI} nhưng là nền cho mọi thứ sau đó.
+  \end{block}
+\end{frame}
+
+% ---------------------------------------------------------------------
+\begin{frame}{§1 — Timeline: AI thành sản phẩm}
+  \small
+  \begin{table}
+  \begin{tabular}{@{}L{2.0cm}L{3.7cm}L{6.6cm}@{}}
+    \toprule
+    \textbf{Thời điểm} & \textbf{Cập nhật} & \textbf{Nguyên lý} \\
+    \midrule
+    \hi{11/2022} & Notion AI private alpha — 2tr người vào waitlist
+      & \textbf{Wrapper đặt đúng chỗ có moat} — gọi GPT-4 thì ai cũng làm được; khác biệt là \textbf{khoảng cách từ AI tới dữ liệu}. \\
+    \addlinespace
+    \hi{02/2023} & AI GA — add-on \$10/người/tháng; phím \textbf{space}, bật mặc định
+      & \textbf{Định nghĩa ``tốt''} = tiết kiệm thời gian viết. Space vì đó là phím user \textit{đã bấm} — AI nằm trên đường đi sẵn có. \\
+    \addlinespace
+    \hi{11/2023} & Q\&A — trả lời từ workspace, \textbf{tôn trọng phân quyền}
+      & \textbf{Moat dịch từ model sang corpus} — đúng lúc sinh chữ thành miễn phí, đổi sân sang thứ OpenAI không có. \\
+    \bottomrule
+  \end{tabular}
+  \end{table}
+\end{frame}
+
+% ---------------------------------------------------------------------
+\begin{frame}{§1 — Timeline: chuyển sang Agent}
+  \small
+  \begin{table}
+  \begin{tabular}{@{}L{2.0cm}L{3.7cm}L{6.6cm}@{}}
+    \toprule
+    \textbf{Thời điểm} & \textbf{Cập nhật} & \textbf{Nguyên lý} \\
+    \midrule
+    \hi{13/05/2025} & \textbf{Hai nước đi cùng ngày:} AI Meeting Notes \textit{và} khai tử add-on \$10 → gói vào Business \$20/seat
+      & \textbf{Vertical AI + chốt segment.} Bỏ add-on = \textbf{thôi bán AI cho cá nhân}. Tính năng mạnh nhất làm đòn bẩy cho cú đổi giá. \\
+    \addlinespace
+    \hi{18/09/2025} & \textbf{Notion 3.0 — Agents.} Chạy 20+ phút, memory là chính page/database
+      & \textbf{Đổi định nghĩa ``tốt'': từ output sang outcome.} x10 \textit{không} đến từ model — mà từ \textbf{quyền ghi} vào cấu trúc dữ liệu 2016. \\
+    \addlinespace
+    \hi{13/05/2026} & Developer Platform + \textbf{External Agents} (Claude, Cursor đọc/ghi Notion)
+      & \textbf{Chống bị wrapper hóa ngược} — chủ động thua ở lớp agent để \textbf{giữ lớp dữ liệu}. Tự đặt mình làm \textit{substrate}. \\
+    \bottomrule
+  \end{tabular}
+  \end{table}
+\end{frame}
+
+% ---------------------------------------------------------------------
+\begin{frame}{§1 — Phát hiện: Notion luôn ship \textit{trước} sóng nền tảng}
+  \begin{table}
+  \normalsize
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    \textbf{Nước đi của Notion} & \textbf{Sóng đến sau} & \textbf{Khoảng cách} \\
+    \midrule
+    Notion AI alpha — 16/11/2022 & ChatGPT — 30/11/2022 & \gd{trước 14 ngày} \\
+    Notion AI GA — 22/02/2023 & MS 365 Copilot — 16/03/2023 & \gd{trước 22 ngày} \\
+    Notion 3.0 Agents — 18/09/2025 & Claude Agent SDK — 29/09/2025 & \gd{trước 11 ngày} \\
+    \bottomrule
+  \end{tabular}
+  \end{table}
+  \vspace{0.8em}
+  \begin{block}{Nguyên lý đứng sau}
+    \hi{Early access mô hình là lợi thế thông tin có thời hạn.} Notion dùng cửa sổ vài tháng biết trước năng lực model để \textbf{ship}, thay vì để \textbf{nghiên cứu}.
+  \end{block}
+  \centering \small Ba lần thì không còn là may.
+\end{frame}
+
+% ---------------------------------------------------------------------
+\begin{frame}{§1 — Đính chính so với ví dụ trong đề bài}
+  \begin{alertblock}{Đề bài đưa hàng mẫu}
+    \small ``11/2022 · Notion ra Notion AI · \textit{\rd{ChatGPT vừa ra}}, cả ngành docs đang hoang mang''
+  \end{alertblock}
+  \vspace{0.5em}
+  \begin{table}\large
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    Notion AI alpha & \hi{16/11/2022} & Product Hunt Awards \\
+    ChatGPT & \hi{30/11/2022} & History.com \\
+    \bottomrule
+  \end{tabular}
+  \end{table}
+  \vspace{0.6em}
+  \begin{block}{Vì sao điều này quan trọng}
+    Không phải bắt bẻ ngày tháng — nó \hi{đổi hẳn nguyên lý của mốc}:
+    \begin{itemize}
+      \item Ra \textit{sau} ChatGPT $\Rightarrow$ nước đi \rd{chạy theo sóng}.
+      \item Ra \textit{trước} 14 ngày $\Rightarrow$ \gd{đặt cược bằng lợi thế thông tin nội bộ}.
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+% ---------------------------------------------------------------------
+\begin{frame}{§1 — Vì sao chọn 8 mốc này, loại mốc kia}
+  \begin{block}{Tiêu chí chốt trước khi lọc}
+    Một mốc phải đổi \hi{ít nhất một trong ba}: định nghĩa ``tốt'' · cấu trúc moat · tệp khách hàng được phục vụ.
+  \end{block}
+  \vspace{0.3em}
+  \begin{itemize}
+    \item \rd{Loại} — vòng gọi vốn \& mốc người dùng (\$10B, 100tr user): là \textbf{kết quả}, thuộc cột Context. Đưa vào là nhầm \textit{thước đo} với \textit{nước đi}.
+    \item \rd{Loại} — chuỗi M\&A (Cron, Skiff): mua năng lực, không đổi vị thế. Bằng chứng: Skiff (2024) → Notion Mail (2025) → \textbf{khai tử (2026)} mà trục sản phẩm không đổi hướng.
+    \item \rd{Loại} — khai tử Notion Mail: cân nhắc lâu nhất, nhưng là \textbf{hệ quả} của mốc 3.0, không phải nguyên nhân. Đưa vào sẽ \textbf{đếm hai lần} cùng một quyết định.
+    \item \textcolor{gray}{Suýt vào} — Notion API beta (2021): cùng luận điểm platform, nhưng mốc 2026 đại diện tốt hơn (có hệ quả đo được).
+  \end{itemize}
+\end{frame}
+
+% =====================================================================
+\section{§2 Tệp user}
+\begin{frame}{§2 — Gọi tên hai người thật}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{``Minh, 2017'' — early adopter}
+        \small
+        Product designer 28 tuổi, startup 12 người ở SF.\\[0.3em]
+        Mở Product Hunt mỗi sáng như đọc báo.\\[0.3em]
+        Sẵn sàng ngồi cả tối thứ Bảy dựng lại workspace cho vừa ý.\\[0.3em]
+        \hi{Tự chọn Notion}, tự trả tiền, tự đi thuyết phục cả team.
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{``Hà, 2026'' — user hiện tại}
+        \small
+        Trưởng nhóm vận hành 34 tuổi, công ty 800 người \textbf{ngoài ngành tech}.\\[0.3em]
+        \hi{Không chọn Notion — công ty phát cho.}\\[0.3em]
+        Workspace đã dựng sẵn, chị chỉ vào đúng 3 database quen.\\[0.3em]
+        Bực nhất: mất 30 phút lục Slack + Drive để trả lời một câu đã có người trả lời.
+      \end{block}
+    \end{column}
+  \end{columns}
+  \vspace{0.5em}
+  \begin{alertblock}{Khác biệt gốc rễ}
+    \centering \large Minh đi tìm \textbf{một cái hộp rỗng để tự lắp}. Hà đi tìm \textbf{một câu trả lời}.
+  \end{alertblock}
+\end{frame}
+
+% ---------------------------------------------------------------------
+\begin{frame}{§2 — JTBD: họ thuê Notion làm việc gì?}
+  \small
+  \begin{table}
+  \begin{tabular}{@{}p{2.1cm}p{5.0cm}p{5.0cm}@{}}
+    \toprule
+     & \textbf{Early adopters (2016–19)} & \textbf{Tệp hiện tại (2024–26)} \\
+    \midrule
+    \textbf{Đặc điểm}
+      & \textbf{Tinkerer} — coi setup công cụ là thú vui. Tự bỏ tiền túi. Chấp nhận thiếu tính năng để đổi lấy tự do lắp ráp.
+      & \textbf{Không phải tinkerer} — được cấp workspace dựng sẵn. Công ty trả theo seat. Cần SSO, phân quyền, compliance. \\
+    \addlinespace
+    \textbf{JTBD}
+      & ``Khi không công cụ nào vừa, tôi muốn \textbf{tự lắp đúng công cụ mình cần trong một buổi tối}.''
+      & ``Khi cần thông tin công ty đã có, tôi muốn \textbf{hỏi một câu và nhận câu trả lời kèm nguồn ngay}.'' \newline \textit{Từ 2025:} ``giao hẳn việc lặp lại cho ai đó \textbf{làm xong}.'' \\
+    \addlinespace
+    \textbf{Cách cũ}
+      & Chắp vá Evernote + Trello + Sheets + giấy. Dữ liệu đứt đoạn giữa các công cụ.
+      & Hỏi đồng nghiệp trên Slack \textbf{và chờ}; hoặc \textbf{làm lại từ đầu} vì tìm không ra. \\
+    \bottomrule
+  \end{tabular}
+  \end{table}
+\end{frame}
+
+% ---------------------------------------------------------------------
+\begin{frame}{§2 — Tệp user không trôi dần. Nó bị \textit{đẩy đi}.}
+  \begin{block}{Cột mốc gây dịch chuyển: \hi{13/05/2025}}
+    \large
+    Notion \textbf{khai tử add-on AI \$10}, gói AI vào Business \$20/seat.\\[0.4em]
+    $\Rightarrow$ Từ ngày đó, \rd{cá nhân không mua được AI ở bất kỳ giá nào.}
+  \end{block}
+  \vspace{0.4em}
+  \begin{center}\large
+    Notion chính thức \textbf{thôi bán AI cho Minh} và chỉ bán cho \textbf{công ty của Hà}.
+  \end{center}
+  \vspace{0.5em}
+  \begin{itemize}
+    \item \textbf{05/2020} mở cửa cho tệp cầu nối (sinh viên, creator — vẫn còn chất tinkerer).
+    \item \textbf{11/2023 Q\&A} đổi job: lần đầu bán ``trả lời hộ'' thay vì ``chỗ để bạn tự dựng''.
+    \item \textbf{09/2025 Agents} hoàn tất: PLG bottom-up chững ở \$500M, agent mở được cửa enterprise.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------------
+\begin{frame}{§2 — Switching cost: 4 forces}
+  \begin{table}\small
+  \begin{tabular}{@{}p{2.3cm}p{1.4cm}p{8.4cm}@{}}
+    \toprule
+    \textbf{Lực} & \textbf{Mức} & \textbf{Nội dung} \\
+    \midrule
+    \textbf{PUSH} & $\bullet\bullet\bullet\bullet$
+      & ``Work about work'' — nhân viên nhảy \textasciitilde10 app mỗi ngày. Lực này \textbf{không thuộc riêng Notion}. \\
+    \addlinespace
+    \textbf{PULL} & $\bullet\bullet\bullet$
+      & Hỏi–đáp tức thì, agent làm xong việc. \textbf{Nhưng} Copilot, Gemini, Glean đều hứa y hệt → \rd{không phải nơi Notion có moat}. \\
+    \addlinespace
+    \textbf{ANXIETY} & $\bullet\bullet\bullet$
+      & Dữ liệu đưa cho LLM · \textbf{không có offline} (lý do số 1 bỏ sang Obsidian) · chi phí credit khó dự đoán. \\
+    \addlinespace
+    \textbf{HABIT} & \gd{$\bullet\bullet\bullet\bullet\bullet$}
+      & \textbf{Mạnh nhất.} Workspace \textbf{là hệ điều hành của công ty} — không ai ``đổi Notion'', phải \textbf{di cư cả tổ chức}. Export ra Markdown là mất hết relation, rollup, view. \textbf{>1 triệu Custom Agent} do chính user dựng. \\
+    \bottomrule
+  \end{tabular}
+  \end{table}
+\end{frame}
+
+% ---------------------------------------------------------------------
+\begin{frame}{§2 — Nếu lực mạnh nhất biến mất thì sao?}
+  \begin{block}{Quán tính tổ chức đứng được nhờ một giả định}
+    \centering\large ``\textbf{Di cư dữ liệu là việc khổ.}''
+  \end{block}
+  \vspace{0.4em}
+  \begin{itemize}
+    \item Mốc \textbf{13/05/2026} mở cho Claude \& Cursor \textbf{đọc–ghi trực tiếp} vào Notion.
+    \item Nhưng một agent đọc/ghi được cả workspace kèm cấu trúc \hi{cũng chính là công cụ di cư tốt nhất từng tồn tại}.
+    \item Việc trước cần đội tư vấn ba tháng → nay về mức \textbf{một prompt chạy qua đêm}.
+  \end{itemize}
+  \vspace{0.4em}
+  \begin{alertblock}{Nghịch lý}
+    \centering Notion đang \textbf{tự tay tháo cái khóa} từng giữ chân khách hàng, để đổi lấy việc \textbf{không bị hạ cấp thành cái kho câm}.
+  \end{alertblock}
+  \vspace{0.2em}
+  {\footnotesize \textcolor{gray}{\textit{Tự phản biện:} lập luận này giả định export qua agent giữ được relation/rollup/permission — \textbf{chưa ai chứng minh}. Nếu MCP chỉ đọc được nội dung phẳng thì quán tính vẫn nguyên.}}
+\end{frame}
+
+% =====================================================================
+\section{§3 Dự đoán}
+\begin{frame}{§3 — Dự đoán 1: mô hình kiếm tiền}
+  \begin{block}{Dự đoán}
+    Credit trở thành \hi{đơn vị tính tiền chính của toàn bộ AI}, kèm gói \textbf{cam kết credit theo năm} cho enterprise. Seat tụt xuống vai trò \textbf{giá sàn}, không còn là trục tăng trưởng.
+  \end{block}
+  \vspace{0.3em}
+  \begin{block}{Lập luận — bước thứ ba của chuỗi đã chạy 15 tháng}
+    \begin{itemize}
+      \item \textbf{13/05/2025} bỏ add-on, dồn AI vào seat $\rightarrow$ \textbf{24/02/2026} Custom Agents mở meter $\rightarrow$ \textbf{04/05/2026} bật tính tiền \$10/1.000 credit.
+      \item Ivan Zhao nói thẳng: công ty đang \textit{``transitioning to a usage-based business model''}.
+      \item \hi{Cách họ dọn đường}: 14/04/2026 hạ chi phí chạy agent \textbf{35–50\%} + ra dashboard credit — \textbf{ba tuần trước khi meter bật}. Không ai dọn đường kỹ vậy cho một khoản phụ thu.
+      \item Nối về §2: người trả tiền giờ là \textbf{công ty của Hà}, và chỉ enterprise mới ký được commit.
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+% ---------------------------------------------------------------------
+\begin{frame}{§3 — Dự đoán 2: đe dọa Big Tech}
+  \begin{block}{Dự đoán}
+    Notion ra \hi{lớp quản trị agent} (agent governance) bán ở gói Enterprise — kiểm soát agent ngoài nào được vào, ai chạy, chạm dữ liệu nào, tốn bao nhiêu credit. \textbf{Không} cạnh tranh tiếp ở chất lượng agent.
+  \end{block}
+  \vspace{0.3em}
+  \begin{block}{Lập luận}
+    \begin{itemize}
+      \item Microsoft đang biến \textbf{Agent 365 + governance} thành điểm phân biệt của 2026.
+      \item Notion vừa mở cửa cho Claude/Cursor — \textbf{mở cửa mà không có cửa kiểm soát} chính là kịch bản bị hạ cấp thành cái kho mà mốc đó sinh ra để tránh.
+      \item Viên gạch đầu đã đặt: audit log ghi được \textbf{agent nào chạy, đổi gì, ai kích hoạt}. Tin tuyển dụng nhắc \textbf{security, enterprise readiness}.
+      \item Nối về §1: đúng công thức mốc Q\&A lặp lại — \hi{không thắng ở lớp model thì thắng ở lớp phân quyền}.
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+% ---------------------------------------------------------------------
+\begin{frame}{§3 — Dự đoán 3: mở rộng segment}
+  \begin{block}{Dự đoán}
+    Notion ra \hi{bộ agent đóng gói sẵn theo phòng ban} (Ops, HR, Legal, Finance, CSKH) — cài là chạy, không bắt khách tự dựng — và bán \textbf{theo phòng ban} thay vì theo toàn công ty.
+  \end{block}
+  \vspace{0.3em}
+  \begin{alertblock}{Lập luận — mọc từ một mâu thuẫn ở §2}
+    Chiến lược agent đòi user \textbf{tự dựng agent}. Nhưng tệp user hiện tại \rd{không phải người tự dựng đồ}.
+  \end{alertblock}
+  \begin{itemize}
+    \item 1 triệu Custom Agent nghe to — nhưng gần như chắc do \textbf{đám tinkerer còn sót lại} dựng. Hà không dựng agent; Hà chỉ vào 3 database quen.
+    \item Không có agent làm sẵn thì cú đặt cược 3.0 chỉ chạm được \textbf{phần đỉnh} của tệp khách.
+    \item Tín hiệu tuyển dụng: \hi{Account Executive là vị trí tuyển nhiều nhất — 19/213 role}; Zhao: \textit{``sales hiring is changing right now''}.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------------
+\begin{frame}{§3 — Tự tin nhất ở đâu, và giả định nào làm nó gãy?}
+  \begin{block}{Tự tin nhất: \hi{Dự đoán 1}}
+    Vì nó \textbf{không đòi Notion quyết định gì mới} — chuỗi đã chạy ba nhịp, meter đã bật, CEO đã nói ra miệng. Chỉ là kéo dài đường thẳng đang có.
+  \end{block}
+  \begin{alertblock}{Giả định làm nó gãy}
+    ``Mức tiêu thụ credit \textbf{đủ đoán trước được} để một CFO dám ký cam kết năm.''
+  \end{alertblock}
+  \begin{itemize}
+    \item Hiện tại: \rd{hết credit thì toàn bộ Custom Agent dừng ngay lập tức} — với phòng vận hành, đó là \textbf{rủi ro gián đoạn}, không phải chuyện tiền.
+    \item Chính việc phải hạ chi phí 35–50\% \textit{trước khi} bật meter cho thấy Notion tự biết con số ban đầu làm khách hoảng. Báo chí gọi giá credit là \textit{``a shock for many teams''}.
+  \end{itemize}
+  \vspace{0.2em}
+  {\footnotesize \textcolor{gray}{\textbf{Điểm yếu chung cả 3:} đều giả định Notion giữ được quyền tự quyết. Nếu bị thâu tóm, cả ba sai cùng lúc.}}
+\end{frame}
+
+% ---------------------------------------------------------------------
+\begin{frame}{§3 — Dấu hiệu tự chấm điểm (mốc kiểm lại 02/2027)}
+  \begin{table}\small
+  \begin{tabular}{@{}p{2.6cm}p{5.0cm}p{4.6cm}@{}}
+    \toprule
+    \textbf{Dự đoán} & \gd{Đúng nếu thấy} & \rd{Sai nếu thấy} \\
+    \midrule
+    1 — Credit & Pricing page có gói credit theo năm / ``committed usage''; AI thường bắt đầu trừ credit & Rút meter, quay về AI không giới hạn theo seat \\
+    \addlinespace
+    2 — Governance & Bảng điều khiển quản trị agent riêng ở Enterprise; chính sách duyệt agent ngoài & Agent ngoài vẫn vào bằng OAuth thường \\
+    \addlinespace
+    3 — Agent đóng gói & Thư viện agent theo phòng ban; case study bán theo phòng ban & Vẫn chỉ đẩy ``tự dựng Custom Agent'' \\
+    \bottomrule
+  \end{tabular}
+  \end{table}
+  \vspace{0.5em}
+  \begin{center}
+    \large Dự đoán phải \hi{sai được một cách kiểm chứng được} — nếu không thì không phải dự đoán.
+  \end{center}
+\end{frame}
+
+% =====================================================================
+\section{§4 AI log}
+\begin{frame}{§4 — AI log (1/2): phần đào nguồn \& chọn mốc}
+  \begin{table}\small
+  \begin{tabular}{@{}L{3.2cm}L{2.3cm}L{6.6cm}@{}}
+    \toprule
+    \textbf{Việc} & \textbf{Ai làm} & \textbf{Kiểm chứng / phán đoán lại} \\
+    \midrule
+    Khai phá nguồn, tổng hợp 48 mốc & \textbf{AI}
+      & Tự mở lại \textbf{10 nguồn} (7 primary). \rd{Phân xử 2 mâu thuẫn ngày}: blog ghi 1.0 ra 3/2016 → PH Awards ghi \textbf{8/2016}; Contrary ghi ``1.0 ra 3/2018'' → thực tế là \textbf{2.0}. \\
+    \addlinespace
+    Kiểm chứng context 11/2022 & AI tra, \textbf{nhóm luận lại}
+      & Phát hiện đề bài ghi ngược thứ tự. Không dừng ở sửa ngày mà \textbf{đổi luôn nguyên lý của mốc} → tìm ra quy luật ship-trước-sóng. \\
+    \addlinespace
+    Chọn 8/48 mốc & AI đề xuất, \textbf{tiêu chí do nhóm chốt}
+      & Chốt tiêu chí \textit{trước} khi lọc, rồi loại thủ công funding, M\&A, và việc khai tử Notion Mail. \\
+    \bottomrule
+  \end{tabular}
+  \end{table}
+\end{frame}
+
+% ---------------------------------------------------------------------
+\begin{frame}{§4 — AI log (2/2): phần phân tích \& số liệu}
+  \begin{table}\small
+  \begin{tabular}{@{}L{3.2cm}L{2.3cm}L{6.6cm}@{}}
+    \toprule
+    \textbf{Việc} & \textbf{Ai làm} & \textbf{Kiểm chứng / phán đoán lại} \\
+    \midrule
+    Phát hiện 13/05/2025 là \textbf{hai nước đi cùng ngày} & \textbf{Nhóm}, khi đối chiếu chéo
+      & Ban đầu bảng chỉ ghi Meeting Notes. Đào giá cho §2 mới thấy add-on bị khai tử cùng ngày → \textbf{quay lại sửa §1}. \\
+    \addlinespace
+    Persona Minh / Hà & AI dựng
+      & Persona là \textbf{suy luận, không phải dữ liệu} → ràng mỗi đặc điểm vào một bằng chứng. \rd{Đã loại} chi tiết ``onboarding quiz'' vì bài gốc PH không hề nhắc tới. \\
+    \addlinespace
+    Số liệu doanh thu & AI tổng hợp
+      & \rd{Nguồn mâu thuẫn} (\$400M / \$500M / \$600M) → để dạng khoảng kèm mốc thời gian, \textbf{không dùng làm trụ} cho lập luận nào. \\
+    \bottomrule
+  \end{tabular}
+  \end{table}
+\end{frame}
+
+% ---------------------------------------------------------------------
+\begin{frame}{§4 — Bỏ phần AI làm thay ra, còn tự giải thích được không?}
+  \begin{alertblock}{AI làm thay nhiều nhất ở lớp \textit{thu thập \& tổng hợp}}
+    Và đó cũng là lớp \rd{rủi ro nhất} — cả \textbf{ba lỗi thực tế} trong bài đều đến từ đây, và chỉ lộ ra khi mở nguồn gốc đọc lại.
+  \end{alertblock}
+  \begin{block}{Nhưng bỏ lớp đó ra thì phần lập luận vẫn đứng}
+    Bốn thứ mang giá trị thật đều đến từ \hi{đối chiếu chéo}, không phải từ tổng hợp:
+    \begin{enumerate}
+      \item Quy luật \textbf{ship trước sóng nền tảng} — chỉ lộ khi xếp 3 mốc cạnh nhau và trừ ngày.
+      \item \textbf{13/05/2025 là hai nước đi cùng ngày} — do bắt gặp mâu thuẫn giữa §1 và §2.
+      \item Mâu thuẫn \textbf{``agent đòi tự dựng, tệp hiện tại không tự dựng''} — cơ sở dự đoán 3.
+      \item Nghịch lý \textbf{``tự tháo cái khóa''} — cơ sở phần 4 forces.
+    \end{enumerate}
+  \end{block}
+  \centering\small
+  Thành thật: bỏ AI hoàn toàn thì bài này \textbf{không kịp làm trong 80 phút}.\\
+  Cái AI không làm thay được là \hi{chọn tiêu chí, phân biệt \textit{quyết định} với \textit{hệ quả}, và chịu trách nhiệm với một dự đoán}.
+\end{frame}
+
+% =====================================================================
+\begin{frame}[plain]
+  \begin{center}
+    \vspace{1.2cm}
+    {\Huge \textbf{Cảm ơn}}\\[1.2em]
+    {\large Memo Teardown — \textbf{NOTION}}\\[0.8em]
+    {\normalsize Nguyễn Thanh Hùng · Đỗ Quý Đức}\\[1.4em]
+    \begin{block}{Một câu tóm tắt cả bài}
+      \normalsize
+      Notion dành 2016–2020 dựng một \textbf{lớp dữ liệu có cấu trúc} chưa biết để làm gì,
+      2022–2023 \textbf{gắn AI vào đúng chỗ dữ liệu đã nằm sẵn},
+      2023–2025 \textbf{chuyển moat từ model sang corpus},
+      rồi 2025–2026 \textbf{đổi định nghĩa ``tốt'' từ trả lời sang làm xong}.
+    \end{block}
+  \end{center}
+\end{frame}
+
+\end{document}
